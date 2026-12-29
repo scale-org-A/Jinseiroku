@@ -1,0 +1,154 @@
+<div class="shell">
+
+  <!-- ════════ SIDEBAR ════════ -->
+  <nav class="sidebar">
+    <div class="brand">
+      <img src="LogoHorizontal.png" alt="Jinseiroku" class="brand-logo" />
+    </div>
+
+    <div class="nav-links">
+      @for (link of navLinks; track link.id) {
+      <button class="nav-link" [class.active]="activeTab() === link.id" (click)="navigate(link.id)">
+        <span class="nav-link-left">
+          <i class="pi" [ngClass]="link.icon"></i>
+          {{ link.label }}
+        </span>
+        @if (link.hasBadge) {
+        <span class="badge" [class.active]="activeTab() === link.id">
+          {{ inboxCount() }}
+        </span>
+        }
+      </button>
+      }
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="encrypt-chip"  (click)="openDialog()">
+        <i class="pi pi-bolt"></i>
+        <span>Upgrade Plan</span>
+      </button>
+      <button class="logout-btn" (click)="logout()">
+        <i class="pi pi-sign-out"></i>
+        <span>Logout</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ════════ MAIN ════════ -->
+  <main class="main">
+    <header class="topbar">
+      <h1 class="topbar-title">{{ activeTab() }}</h1>
+      <div class="topbar-right">
+        <div class="search" style="position: relative;">
+          <i class="pi pi-search search-icon"></i>
+          <input type="text" class="search-input" placeholder="Search anywhere"
+            [value]="searchQuery()" (input)="onSearchInput($event)" (focus)="onSearchFocus()" (blur)="onSearchBlur()" />
+          <!-- Spotlight Search Dropdown -->
+          @if (showResults() && searchResults().length > 0) {
+          <div class="search-results-dropdown card">
+            @for (res of searchResults(); track res.title) {
+            <div class="search-result-item" (mousedown)="goToResult(res)">
+              <i class="pi result-icon" [ngClass]="res.icon"></i>
+              <div class="result-details">
+                <div class="result-title">{{ res.title }}</div>
+                <div class="result-subtitle">
+                  <span class="result-type">{{ res.type }}</span> · {{ res.subtitle }}
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+          } @else if (showResults() && searchQuery().trim().length > 0) {
+          <div class="search-results-dropdown card empty-results">
+            No matches found.
+          </div>
+          }
+        </div>
+        <button class="avatar" (click)="openProfile()">{{ userInitials() }}</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="content-inner">
+
+        @if (activeTab() === 'dashboard') {
+        <div class="dash view-enter">
+
+          <!-- Quick Capture -->
+          <section class="card capture-card">
+            <h2 class="capture-heading">
+              <span class="capture-dot"></span>
+              Dump it here, organize it later.
+            </h2>
+            <form class="capture-form" (submit)="capture($event, captureInput)">
+              <div class="capture-input-wrap">
+                <i class="pi pi-file-edit capture-field-icon"></i>
+                <input #captureInput class="capture-input" type="text"
+                  placeholder="Type a thought, paste a link, or upload a file here..." />
+              </div>
+              <div class="capture-btns">
+                <input type="file" #fileInput hidden (change)="onFileSelected($event)" />
+                <button type="button" class="icon-btn"
+                  (click)="fileInput.click()"><i class="pi pi-paperclip"></i></button>
+                <span *ngIf="selectedFile" class="file-badge">{{selectedFile.name}}</span>
+                <button type="submit" class="submit-btn" [disabled]="isCapturing()">
+                  {{ isCapturing() ? 'Capturing...' : 'Capture' }}
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Updated Stats Grid -->
+          <div class="stats">
+            <!-- Staging Inbox -->
+            <div class="card stat" (click)="navigate('inbox')">
+              <div class="stat-icon coral"><i class="pi pi-inbox"></i></div>
+              <div>
+                @if(dashboardStats().unprocessedInboxCount > 1){
+                <div class="stat-val">{{ dashboardStats().unprocessedInboxCount }}</div>
+                <div class="stat-lbl">Unprocessed<br />Items</div>
+                }@else {
+                <div class="stat-val">{{ dashboardStats().unprocessedInboxCount }}</div>
+                <div class="stat-lbl">Unprocessed<br />Item</div>
+                }
+              </div>
+            </div>
+
+            <!-- Subscriptions Card (Total + Next Renewal) -->
+            <div class="card stat" (click)="navigate('subscriptions')">
+              <div class="stat-icon slate"><i class="pi pi-credit-card"></i></div>
+              <div>
+                <div class="stat-val">{{ dashboardStats().totalMonthlySubscriptionCost | currency:'NPR ':'symbol' }}
+                </div>
+                <div class="stat-lbl">
+                  Monthly Subscriptions
+                </div>
+              </div>
+            </div>
+
+            <!-- Tasks Card (Overdue & Next Recurring) -->
+            <div class="card stat" (click)="navigate('tasks')">
+              <div class="stat-icon pink"><i class="pi pi-check-square"></i></div>
+              <div>
+                <div class="stat-val">
+                  <span [class.overdue-text]="dashboardStats().overdueTasksCount > 0">
+                    {{ dashboardStats().overdueTasksCount }}
+                  </span>
+                </div>
+                <div class="stat-lbl">
+                  Overdue 
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        }
+
+        <router-outlet></router-outlet>
+
+
+
+      </div>
+    </div>
+  </main>
+</div>

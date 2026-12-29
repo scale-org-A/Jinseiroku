@@ -1,0 +1,521 @@
+@use 'styles-variables.scss' as *;
+
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lavishly+Yours&family=Noto+Sans+Nushu&family=Patrick+Hand&display=swap');
+
+:root {
+  --primary-color: #{$accent};
+  --primary-light: #{$accent-dark};
+  --primary-dark: #{$btn-dark};      
+  --accent-color: #{$sidebar-bg};    
+  --accent-light: #{$card-bg};     
+  --background-color: #{$page};     
+  --card-background: #{$card-bg};    
+  --text-color: #{$dark};           
+  --text-light: #{$muted};           
+  --border-color: #{$border};        
+  --shadow-color: rgba(65, 55, 46, 0.15);
+}
+
+// ===== GLOBAL STYLES =====
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family:   'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  background: $page;
+  color: $dark;
+  margin: 0;
+}
+
+
+::selection {
+  background: $accent;
+  color: $btn-dark;
+}
+
+// Card Style (replacing glass effect)
+.card-style {
+  background: $card-bg;
+  border-radius: $r-lg;
+  border: 1px solid $border;
+  box-shadow: $shadow-md;
+  padding: 1.5rem;
+}
+
+// Gradient Text enabled theo aile chaina
+.gradient-text {
+
+  background: none;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: unset;
+  background-clip: border-box;
+  color: $accent;
+}
+
+.vault-upload{
+
+  position: absolute;
+  top: 37px;
+  margin-left: 10px;
+}
+// Scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $sidebar-bg;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $muted;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: $dark;
+}
+
+// ===== DASHBOARD STYLES =====
+.sidebar {
+  background: $sidebar-bg !important;
+  border-right: 1px solid $border !important;
+}
+
+.sidebar .user-email {
+  color: $muted !important;
+}
+
+.sidebar mat-nav-list a {
+  color: $dark !important;
+}
+
+.sidebar mat-nav-list a.active {
+  background: rgba($accent, 0.12) !important;
+  color: $accent !important;
+}
+
+.sidebar mat-nav-list a.active mat-icon {
+  color: $accent !important;
+}
+
+.sidebar mat-nav-list a:hover {
+  background: rgba($dark, 0.08) !important;
+}
+
+.sidebar-footer {
+  border-top: 1px solid $border !important;
+}
+
+.topbar {
+  background: $sidebar-bg !important;
+  color: $dark !important;
+  border-bottom: 1px solid $border;
+}
+
+.topbar .user-info {
+  color: $muted !important;
+}
+
+.content {
+  background: $page !important;
+}
+
+// ===== LOGIN & REGISTER STYLES (Fallback wrapper) =====
+.login-container,
+.register-container {
+  background: $page !important;
+}
+
+.login-card,
+.register-card {
+  background: $card-bg !important;
+  border: 1px solid $border;
+  border-radius: $r-xl;
+  box-shadow: $shadow-md;
+  padding: 2.5rem;
+  max-width: 400px;
+  width: 100%;
+}
+
+.login-card p,
+.register-card p {
+  color: $muted !important;
+}
+
+.login-card h1,
+.register-card h1 {
+  color: $accent !important;
+}
+
+// ===== RECOVERY KEY DIALOG =====
+.recovery-key-box {
+  background: $sidebar-bg !important;
+  border: 2px solid $border !important;
+  border-radius: $r-md;
+  padding: 1.5rem;
+}
+
+.recovery-key-box code {
+  color: $accent-dark !important;
+}
+
+// ===== MATERIAL OVERRIDES =====
+// Cards
+.mat-mdc-card {
+  background-color: $card-bg !important;
+  color: $dark !important;
+  border: 1px solid $border !important;
+}
+
+// Dialogs
+.mdc-dialog__surface {
+  background-color: $card-bg !important;
+  color: $dark !important;
+  border: 1px solid $border !important;
+  box-shadow: $shadow-md !important;
+}
+
+// Select Panel
+.mat-mdc-select-panel {
+  background-color: $card-bg !important;
+  color: $dark !important;
+  border: 1px solid $border !important;
+}
+
+.mat-mdc-option {
+  color: $dark !important;
+  
+  &:hover:not(.mdc-list-item--disabled) {
+    background-color: rgba($dark, 0.08) !important;
+  }
+  
+  &.mdc-list-item--selected:not(.mdc-list-item--disabled) {
+    background-color: rgba($accent, 0.15) !important;
+    .mdc-list-item__primary-text {
+      color: $accent !important;
+    }
+  }
+}
+
+// Datepicker
+.mat-datepicker-content {
+  background-color: $card-bg !important;
+  color: $dark !important;
+  border: 1px solid $border !important;
+  box-shadow: $shadow-md !important;
+  
+  .mat-calendar-body-cell-content {
+    color: $dark !important;
+    
+    &:hover {
+      background-color: rgba($dark, 0.08) !important;
+    }
+  }
+  
+  .mat-calendar-body-selected {
+    background-color: $accent !important;
+    color: $btn-dark !important;
+  }
+  
+  .mat-calendar-arrow {
+    fill: $dark !important;
+  }
+  
+  .mat-calendar-next-button,
+  .mat-calendar-previous-button {
+    color: $dark !important;
+  }
+}
+
+// Form fields
+.mat-mdc-form-field {
+  color: $dark !important;
+}
+
+.mat-mdc-form-field .mat-mdc-form-field-flex {
+  background-color: $card-bg !important;
+}
+
+// Input text and placeholder
+.mat-mdc-input-element {
+  color: $dark !important;
+  caret-color: $accent !important;
+  
+  &::placeholder {
+    color: $muted !important;
+  }
+}
+
+// Outline segments (idle state)
+.mdc-notched-outline__leading,
+.mdc-notched-outline__notch,
+.mdc-notched-outline__trailing {
+  border-color: $border !important;
+  border-width: 1px !important;
+}
+
+// Outline segments (hover state)
+.mat-mdc-form-field:hover .mdc-notched-outline__leading,
+.mat-mdc-form-field:hover .mdc-notched-outline__notch,
+.mat-mdc-form-field:hover .mdc-notched-outline__trailing {
+  border-color: $muted !important;
+}
+
+// Outline segments (focused state)
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: $accent !important;
+  border-width: 2px !important;
+}
+
+.mat-mdc-form-field .mat-mdc-form-field-label {
+  color: $muted !important;
+}
+
+// Label coloring on focus
+.mat-mdc-form-field.mat-focused .mat-mdc-form-field-label {
+  color: $accent !important;
+}
+
+// Tables
+.mat-mdc-table {
+  background-color: transparent !important;
+}
+
+.mat-mdc-header-cell {
+  color: $muted !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid $border !important;
+}
+
+.mat-mdc-cell {
+  color: $dark !important;
+  border-bottom: 1px solid $border !important;
+}
+
+// Buttons
+.mat-mdc-raised-button.mat-primary {
+  background-color: $accent !important;
+  color: $btn-dark !important;
+  font-weight: 700 !important;
+}
+
+.mat-mdc-raised-button.mat-primary:hover {
+  background-color: $accent-dark !important;
+}
+
+.mat-mdc-raised-button.mat-accent {
+  background-color: $sidebar-bg !important;
+  color: $dark !important;
+}
+
+.mat-mdc-raised-button.mat-warn {
+  background-color: $accent-dark !important;
+  color: $dark !important;
+}
+
+// ===== UTILITY CLASSES =====
+.text-center { text-align: center; }
+.mt-1 { margin-top: 1rem; }
+.mt-2 { margin-top: 2rem; }
+.mb-1 { margin-bottom: 1rem; }
+.mb-2 { margin-bottom: 2rem; }
+.p-1 { padding: 1rem; }
+.p-2 { padding: 2rem; }
+.full-width { width: 100%; }
+
+.dark-icon {
+  color: $dark;
+}
+
+.rounded-dialog .mat-mdc-dialog-surface {
+  border-radius: 20px;
+}
+
+.profile-dialog-panel .mdc-dialog__surface {
+  border-radius: 16px !important;
+}
+
+.payment-dialog-panel .mdc-dialog__surface {
+  border-radius: 20px !important;
+  max-width: 1240px !important;
+  background-color: $card-bg !important;
+  overflow-y: auto;
+}
+
+
+
+
+
+
+
+
+/* ===== DARK THEME — Material Component Overrides ===== */
+
+/* Default label color */
+.mdc-floating-label {
+  color: $dark !important;
+}
+
+/* Focused label color */
+.mat-mdc-form-field.mat-focused .mdc-floating-label {
+  color: $accent !important;
+}
+
+/* Selected value / placeholder in mat-select */
+.mat-mdc-select-placeholder {
+  color: $muted !important;
+}
+
+.mat-mdc-select-value-text {
+  color: $dark !important;
+}
+
+.mat-mdc-select-trigger {
+  color: $dark !important;
+}
+
+/* Select dropdown arrow */
+.mat-mdc-select-arrow {
+  color: $muted !important;
+}
+
+/* Calendar toggle icon */
+.mat-datepicker-toggle {
+  color: $muted !important;
+}
+
+.mat-datepicker-toggle svg {
+  fill: $muted !important;
+}
+
+/* Icon button */
+.mat-mdc-icon-button {
+  color: $dark !important;
+}
+
+/* ===== Flat & Stroked Button Overrides ===== */
+.mat-mdc-unelevated-button.mat-primary,
+.mat-mdc-flat-button.mat-primary {
+  background-color: $accent !important;
+  color: $btn-dark !important;
+  font-weight: 700 !important;
+
+  &:hover {
+    background-color: $accent-dark !important;
+  }
+}
+
+.mat-mdc-outlined-button {
+  color: $dark !important;
+  border-color: $border !important;
+
+  &:hover {
+    background-color: rgba($dark, 0.08) !important;
+    border-color: $muted !important;
+  }
+
+  &.mat-primary {
+    color: $accent !important;
+    border-color: $accent !important;
+
+    &:hover {
+      background-color: rgba($accent, 0.1) !important;
+    }
+  }
+}
+
+/* Plain mat-button (text button) */
+.mat-mdc-button {
+  color: $dark !important;
+
+  &:hover {
+    background-color: rgba($dark, 0.08) !important;
+  }
+}
+
+/* ===== Slide Toggle ===== */
+.mat-mdc-slide-toggle {
+  --mdc-switch-selected-track-color: #{$accent} !important;
+  --mdc-switch-selected-handle-color: #{$accent-dark} !important;
+  --mdc-switch-selected-hover-track-color: #{$accent} !important;
+  --mdc-switch-selected-focus-track-color: #{$accent} !important;
+  --mdc-switch-selected-pressed-track-color: #{$accent} !important;
+  --mdc-switch-unselected-track-color: #{$border} !important;
+  --mdc-switch-unselected-handle-color: #{$muted} !important;
+
+  .mdc-label {
+    color: $dark !important;
+  }
+}
+
+/* ===== Dialog Title ===== */
+.mat-mdc-dialog-title {
+  color: $dark !important;
+}
+
+/* ===== Dialog Actions ===== */
+.mat-mdc-dialog-actions {
+  border-top: 1px solid $border !important;
+}
+
+/* ===== Textarea ===== */
+textarea.mat-mdc-input-element {
+  color: $dark !important;
+}
+
+/* ===== Checkbox ===== */
+.mat-mdc-checkbox {
+  --mdc-checkbox-selected-checkmark-color: #{$btn-dark} !important;
+  --mdc-checkbox-selected-focus-icon-color: #{$accent} !important;
+  --mdc-checkbox-selected-hover-icon-color: #{$accent} !important;
+  --mdc-checkbox-selected-icon-color: #{$accent} !important;
+  --mdc-checkbox-selected-pressed-icon-color: #{$accent} !important;
+  --mdc-checkbox-unselected-icon-color: #{$muted} !important;
+
+  .mdc-label {
+    color: $dark !important;
+  }
+}
+
+/* ===== Snackbar ===== */
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: #{$card-bg} !important;
+  --mdc-snackbar-supporting-text-color: #{$dark} !important;
+
+  .mat-mdc-button {
+    color: $accent !important;
+  }
+}
+
+
+
+.mat-calendar-table-header th {
+  color: white !important;
+}
+
+.mat-calendar-body-label {
+  color: white !important;
+}
+
+
+
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: $border !important;
+}
+

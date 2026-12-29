@@ -1,0 +1,32 @@
+@use '../../../styles-variables.scss' as *;
+
+.dialog-header {
+  font-weight: 800 !important;
+  color: $dark;
+  letter-spacing: -0.02em;
+}
+
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1rem !important;
+
+  .field-row {
+    width: 100%;
+  }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .full-width {
+    width: 100%;
+  }
+}
+
+.dialog-actions {
+  padding: 1.5rem 1rem !important;
+}
